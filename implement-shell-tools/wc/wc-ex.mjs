@@ -4,22 +4,22 @@ import { readFileSync } from "node:fs";
 const args = process.argv.slice(2);
 const files = args.filter((arg) => !arg.startsWith("-"));
 
-const l = args.includes("-l");
-const w = args.includes("-w");
-const c = args.includes("-c");
-const noFlags = !l && !w && !c;
+const showLines = args.includes("-l");
+const showWords = args.includes("-w");
+const showBytes = args.includes("-c");
+const noFlags = !showLines && !showWords && !showBytes;
 
 const total = { lines: 0, words: 0, bytes: 0 };
 
 function print(counts, name) {
   let line = "";
-  if (l || noFlags) {
+  if (showLines || noFlags) {
     line += String(counts.lines).padStart(8);
   }
-  if (w || noFlags) {
+  if (showWords || noFlags) {
     line += String(counts.words).padStart(8);
   }
-  if (c || noFlags) {
+  if (showBytes || noFlags) {
     line += String(counts.bytes).padStart(8);
   }
   console.log(line + " " + name);

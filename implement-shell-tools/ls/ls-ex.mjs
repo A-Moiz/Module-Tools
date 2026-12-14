@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 
-//console.log(process.argv);
 const args = process.argv.slice(2);
-const showAll = args.includes("-a");
-const oneColumn = args.includes("-1");
+const flags = args.filter((arg) => arg.startsWith("-")).join("");
+const showAll = flags.includes("a");
+const oneColumn = flags.includes("1");
 const paths = args.filter((arg) => !arg.startsWith("-"));
-//console.log(paths);
 
 if (paths.length === 0) {
   paths.push(".");
@@ -33,8 +32,13 @@ for (const path of paths) {
   try {
     fs.readdirSync(path);
     folders.push(path);
-  } catch {
-    files.push(path);
+  } catch (error) {
+    if (error.code === "ENOTDIR") {
+      files.push(path);
+    } else {
+      console.error("ls: " + path + ": No such file or directory");
+      process.exitCode = 1;
+    }
   }
 }
 
