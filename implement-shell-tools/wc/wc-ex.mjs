@@ -26,7 +26,15 @@ function print(counts, name) {
 }
 
 for (const file of files) {
-  const content = readFileSync(file, "utf-8");
+  let content;
+
+  try {
+    content = readFileSync(file, "utf-8");
+  } catch {
+    console.error("wc: " + file + ": open: No such file or directory");
+    process.exitCode = 1;
+    continue;
+  }
 
   const counts = {
     lines: content.split("\n").length - 1,

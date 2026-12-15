@@ -15,6 +15,7 @@ for (const file of files) {
     content = readFileSync(file, "utf-8");
   } catch {
     console.error("cat: " + file + ": No such file or directory");
+    process.exitCode = 1;
     continue;
   }
 
