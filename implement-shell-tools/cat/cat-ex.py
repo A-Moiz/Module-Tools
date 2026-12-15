@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
 import sys
+import argparse
 
-args = sys.argv[1:]
-files = [arg for arg in args if not arg.startswith("-")]
-n = "-n" in args
-b = "-b" in args
+parser = argparse.ArgumentParser()
+parser.add_argument("-n", dest="number_all", action="store_true")
+parser.add_argument("-b", dest="number_non_blank", action="store_true")
+parser.add_argument("files", nargs="*")
+args = parser.parse_args()
+
+number_all = args.number_all
+number_non_blank = args.number_non_blank
+files = args.files
 
 line_number = 1
 
 for file in files:
-    with open(file, "r", encoding="utf-8") as f:
-        lines = f.read().split("\n")
+    try:
+        with open(file, "r", encoding="utf-8") as f:
+            lines = f.read().split("\n")
+    except FileNotFoundError:
+        print(f"cat: {file}: No such file or directory", file=sys.stderr)
+        continue
 
     if lines and lines[-1] == "":
         lines.pop()
 
     for line in lines:
-        if n or (b and line != ""):
-            print(f"{str(line_number):<4}{line}")
+        should_number = number_all
+
+        if number_non_blank:
+            should_number = line != ""
+
+        if should_number:
+            print(f"{line_number:>6}\t{line}")
             line_number += 1
         else:
             print(line)

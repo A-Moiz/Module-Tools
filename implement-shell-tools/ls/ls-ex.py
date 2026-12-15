@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
+import argparse
 import os
 import sys
 
-args = sys.argv[1:]
-show_all = "-a" in args
-one_column = "-1" in args
-paths = [arg for arg in args if not arg.startswith("-")]
+parser = argparse.ArgumentParser()
+parser.add_argument("-1", dest="one_column", action="store_true")
+parser.add_argument("-a", dest="show_all", action="store_true")
+parser.add_argument("paths", nargs="*")
+args = parser.parse_args()
+
+one_column = args.one_column
+show_all = args.show_all
+paths = args.paths
 
 if len(paths) == 0:
     paths.append(".")
@@ -29,8 +35,10 @@ for path in paths:
     try:
         os.listdir(path)
         folders.append(path)
-    except OSError:
+    except NotADirectoryError:
         files.append(path)
+    except FileNotFoundError:
+        print(f"ls: {path}: No such file or directory", file=sys.stderr)
 
 if len(files) > 0:
     print_names(files)
