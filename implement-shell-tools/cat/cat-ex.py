@@ -21,7 +21,7 @@ for file in files:
             lines = f.read().split("\n")
     except FileNotFoundError:
         print(f"cat: {file}: No such file or directory", file=sys.stderr)
-        exit_code = 1;
+        exit_code = 1
         continue
 
     if lines and lines[-1] == "":
