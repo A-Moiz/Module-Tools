@@ -40,22 +40,19 @@ def get_valid_age() -> int:
         except ValueError:
             print("Invalid input. Please enter a whole number for age.")
 
-def get_valid_os() -> OperatingSystem | None:
+def get_valid_os() -> OperatingSystem:
     valid_options = ", ".join(os.value for os in OperatingSystem)
     while True:
         raw_os = input(
-            f"Enter preferred operating system ({valid_options}) or 'cancel' to skip: "
+            f"Enter preferred operating system ({valid_options}): "
         ).strip().lower()
-
-        if raw_os == "cancel":
-            return None
 
         try:
             return OperatingSystem(raw_os)
         except ValueError:
             print(f"Unsupported OS '{raw_os}'. Please choose from: {valid_options}.")
 
-def prompt_new_person() -> Person | None:
+def prompt_new_person() -> Person:
     print("\n--- Add a New Person ---")
     while True:
         name = input("Enter the person's name: ").strip()
@@ -65,10 +62,6 @@ def prompt_new_person() -> Person | None:
 
     age = get_valid_age()
     preferred_os = get_valid_os()
-
-    if preferred_os is None:
-        print(f"Could not match an operating system for {name}. Skipping addition.")
-        return None
 
     return Person(name=name, age=age, preferred_operating_system=preferred_os)
 
@@ -86,9 +79,8 @@ def main() -> None:
     ]
 
     new_person = prompt_new_person()
-    if new_person is not None:
-        people.append(new_person)
-        print(f"Successfully added {new_person.name}!\n")
+    people.append(new_person)
+    print(f"Successfully added {new_person.name}!\n")
 
     for person in people:
         possible_laptops = find_possible_laptops(laptops, person)
