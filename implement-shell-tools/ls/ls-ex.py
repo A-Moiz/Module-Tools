@@ -30,6 +30,7 @@ def print_names(names):
 
 files = []
 folders = []
+exit_code = 0
 
 for path in paths:
     try:
@@ -39,6 +40,7 @@ for path in paths:
         files.append(path)
     except FileNotFoundError:
         print(f"ls: {path}: No such file or directory", file=sys.stderr)
+        exit_code = 1
 
 if len(files) > 0:
     print_names(files)
@@ -61,3 +63,5 @@ for folder in folders:
 
     names.sort()
     print_names(names)
+
+sys.exit(exit_code)

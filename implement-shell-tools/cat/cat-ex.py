@@ -13,6 +13,7 @@ number_non_blank = args.number_non_blank
 files = args.files
 
 line_number = 1
+exit_code = 0
 
 for file in files:
     try:
@@ -20,6 +21,7 @@ for file in files:
             lines = f.read().split("\n")
     except FileNotFoundError:
         print(f"cat: {file}: No such file or directory", file=sys.stderr)
+        exit_code = 1;
         continue
 
     if lines and lines[-1] == "":
@@ -36,3 +38,5 @@ for file in files:
             line_number += 1
         else:
             print(line)
+
+sys.exit(exit_code)

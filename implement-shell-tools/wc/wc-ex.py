@@ -11,6 +11,7 @@ show_bytes = "-c" in args
 no_flags = not show_lines and not show_words and not show_bytes
 
 total = {"lines": 0, "words": 0, "bytes": 0}
+exit_code = 0
 
 def print_counts(counts, name):
     line = ""
@@ -28,9 +29,11 @@ for file in files:
             data = f.read()
     except FileNotFoundError:
         print(f"wc: {file}: open: No such file or directory", file=sys.stderr)
+        exit_code = 1
         continue
     except IsADirectoryError:
         print(f"wc: {file}: read: Is a directory", file=sys.stderr)
+        exit_code = 1
         continue
 
     content = data.decode("utf-8", errors="replace")
@@ -41,7 +44,13 @@ for file in files:
         "bytes": len(data),
     }
 
+    total["lines"] += counts["lines"]
+    total["words"] += counts["words"]
+    total["bytes"] += counts["bytes"]
+
     print_counts(counts, file)
 
 if len(files) > 1:
     print_counts(total, "total")
+
+sys.exit(exit_code)
