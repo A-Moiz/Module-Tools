@@ -14,19 +14,19 @@ def second(value):
 
 print(half(22))
 # Prediction: Will return 11 because 22 divided by 2 is 11
-# What actually happens and why: 
+# What actually happens and why: prints 11 because 22/2 = 11.
 
 print(half("22"))
 # Prediction: Would give an error because numeric operation cannot be done on a String
-# What actually happens and why:
+# What actually happens and why: error because function is expecting a number
 
 print(double(22))
 # Prediction: Would return 44 because 22 x 2 is 44
-# What actually happens and why:
+# What actually happens and why: Printed out 44.
 
 print(double("22"))
 # Prediction: Would give an error because numeric operation cannot be done on a String 
-# What actually happens and why:
+# What actually happens and why: '2222'. Multiplied the string by the number 
 
 print(second(22))
 # Prediction: Cannot use index on an integer so error

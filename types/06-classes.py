@@ -6,7 +6,7 @@ class Person:
         self.address = address
 
 
-def likes_apple(person: Person):
+def likes_apple(person: Person) -> bool:
     if (person.preferred_operating_system == "macOS" or person.preferred_operating_system == "iOS"):
         return True
     else:
